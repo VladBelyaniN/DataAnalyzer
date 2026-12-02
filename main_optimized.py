@@ -1,4 +1,6 @@
 from optimized_data_analyzer import OptimizedDataAnalyzer
+
+
 def main():
     """Демонстрация работы анализатора."""
     print("Оптимизированный анализатор данных")
@@ -7,7 +9,7 @@ def main():
         {"size": 10000, "use_numpy": True},
         {"size": 100000, "use_numpy": True},
         {"size": 1000000, "use_numpy": True},
-        {"size": 100000, "use_numpy": False}
+        {"size": 100000, "use_numpy": False},
     ]
 
     for config in configurations:
@@ -21,9 +23,7 @@ def main():
         print(f"Стандартное отклонение: {result.std:.2f}")
         print(f"Время обработки: {result.processing_time:.4f} сек.")
 
-        analyzer.save_results(
-            f"results_{config['size']}.json"
-        )
+        analyzer.save_results(f"results_{config['size']}.json")
 
 
 if __name__ == "__main__":

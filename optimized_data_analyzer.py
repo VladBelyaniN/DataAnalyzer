@@ -1,4 +1,3 @@
-
 import json
 import logging
 import time
@@ -7,7 +6,6 @@ from statistics import mean, median, pstdev, pvariance
 from typing import Dict, List, Tuple
 
 import numpy as np
-
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -94,7 +92,7 @@ class OptimizedDataAnalyzer:
             max_value=result["max"],
             outliers=result["outliers"],
             processing_time=processing_time,
-            data_count=len(self.data)
+            data_count=len(self.data),
         )
 
         return self.results
@@ -118,7 +116,7 @@ class OptimizedDataAnalyzer:
             "variance": float(var_val),
             "min": float(np.min(data)),
             "max": float(np.max(data)),
-            "outliers": outliers.tolist()
+            "outliers": outliers.tolist(),
         }
 
     def _calculate_without_numpy(self) -> Dict:
@@ -131,10 +129,7 @@ class OptimizedDataAnalyzer:
         std_val = pstdev(data)
         var_val = pvariance(data)
 
-        outliers = [
-            x for x in data
-            if abs(x - mean_val) > 3 * std_val
-        ]
+        outliers = [x for x in data if abs(x - mean_val) > 3 * std_val]
 
         return {
             "mean": mean_val,
@@ -143,16 +138,14 @@ class OptimizedDataAnalyzer:
             "variance": var_val,
             "min": min(data),
             "max": max(data),
-            "outliers": outliers
+            "outliers": outliers,
         }
 
     def find_correlations(self, sample_size: int = 1000) -> List[Tuple]:
         """Поиск корреляций между случайными выборками."""
 
         if sample_size < 0:
-            raise ValueError(
-                "Размер выборки не может быть отрицательным"
-            )
+            raise ValueError("Размер выборки не может быть отрицательным")
 
         correlations = []
 
@@ -168,11 +161,7 @@ class OptimizedDataAnalyzer:
             if abs(correlation) > 0.7:
                 correlations.append((i, correlation))
 
-        return sorted(
-            correlations,
-            key=lambda item: abs(item[1]),
-            reverse=True
-        )[:10]
+        return sorted(correlations, key=lambda item: abs(item[1]), reverse=True)[:10]
 
     def _calculate_correlation(self, x, y) -> float:
         """Вычисление коэффициента корреляции."""
@@ -190,8 +179,6 @@ class OptimizedDataAnalyzer:
 
         return correlation
 
-   
-
     def save_results(self, filename: str = "analysis_results.json"):
         """Сохранение результатов анализа в JSON."""
 
@@ -203,24 +190,16 @@ class OptimizedDataAnalyzer:
         data = {
             "metadata": {
                 "data_size": self.data_size,
-                "saved_at": time.strftime("%Y-%m-%d %H:%M:%S")
+                "saved_at": time.strftime("%Y-%m-%d %H:%M:%S"),
             },
             "statistics": self.results.to_dict(),
             "top_correlations": [
-                {
-                    "index": int(index),
-                    "correlation": float(correlation)
-                }
+                {"index": int(index), "correlation": float(correlation)}
                 for index, correlation in correlations
-            ]
+            ],
         }
 
         with open(filename, "w", encoding="utf-8") as file:
-            json.dump(
-                data,
-                file,
-                indent=4,
-                ensure_ascii=False
-            )
+            json.dump(data, file, indent=4, ensure_ascii=False)
 
         logger.info("Результаты сохранены в %s", filename)
